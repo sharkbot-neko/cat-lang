@@ -90,17 +90,17 @@ static void laction (int i) {
 static void print_usage (const char *badoption) {
   lua_writestringerror("%s: ", progname);
   if (badoption[1] == 'e' || badoption[1] == 'l')
-    lua_writestringerror("'%s' needs argument\n", badoption);
+    lua_writestringerror("'%s' には引数が必要です。\n", badoption);
   else
-    lua_writestringerror("unrecognized option '%s'\n", badoption);
+    lua_writestringerror("不明なオプション: '%s'\n", badoption);
   lua_writestringerror(
-  "usage: %s [options] [script [args]]\n"
-  "Available options are:\n"
+  "使い方: %s [オプション] [スクリプト [引数]]\n"
+  "使えるオプション:\n"
   "  -e stat   execute string 'stat'\n"
   "  -i        enter interactive mode after executing 'script'\n"
   "  -l mod    require library 'mod' into global 'mod'\n"
   "  -l g=mod  require library 'mod' into global 'g'\n"
-  "  -v        show version information\n"
+  "  -v        バージョンを表示します。\n"
   "  -E        ignore environment variables\n"
   "  -W        turn warnings on\n"
   "  --        stop handling options\n"

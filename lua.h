@@ -13,8 +13,8 @@
 #include <stddef.h>
 
 
-#define LUA_COPYRIGHT	LUA_RELEASE "  Copyright (C) 1994-2026 Lua.org, PUC-Rio"
-#define LUA_AUTHORS	"R. Ierusalimschy, L. H. de Figueiredo, W. Celes"
+#define LUA_COPYRIGHT	LUA_RELEASE "  Copyright (C) 2026 ぬこぬこサーバー"
+#define LUA_AUTHORS	"ねこDev, 元のLua制作者様たち"
 
 
 #define LUA_VERSION_MAJOR_N	1
@@ -516,7 +516,7 @@ struct lua_Debug {
 #define LUA_VERSION_MINOR	LUAI_TOSTR(LUA_VERSION_MINOR_N)
 #define LUA_VERSION_RELEASE	LUAI_TOSTR(LUA_VERSION_RELEASE_N)
 
-#define LUA_VERSION	"CatLang " LUA_VERSION_MAJOR "." LUA_VERSION_MINOR
+#define LUA_VERSION	"猫の言語 " LUA_VERSION_MAJOR "." LUA_VERSION_MINOR
 #define LUA_RELEASE	LUA_VERSION "." LUA_VERSION_RELEASE
 
 
