@@ -42,14 +42,40 @@
 
 
 /* ORDER RESERVED */
-static const char *const luaX_tokens [] = {
-    "and", "break", "do", "else", "elseif",
-    "end", "false", "for", "function", "global", "goto", "if",
-    "in", "local", "nil", "not", "or", "repeat",
-    "return", "then", "true", "until", "while",
-    "//", "..", "...", "==", ">=", "<=", "~=",
-    "<<", ">>", "::", "<eof>",
-    "<number>", "<integer>", "<name>", "<string>"
+static const char *const luaX_tokens[] = {
+    "かつ",                 // and
+    "抜ける",               // break
+    "実行",                 // do
+    "そうでなければ",       // else
+    "そうでなければもし",   // elseif
+    "終了",                 // end
+    "偽",                   // false
+    "繰り返し",             // for
+    "関数",                 // function
+    "グローバル",  // global
+    "飛ぶ",                 // goto
+    "もし",                 // if
+    "の中で",               // in
+    "ローカル",             // local
+    "空",                   // nil
+    "ではない",             // not
+    "または",               // or
+    "繰り返す",             // repeat
+    "返す",                 // return
+    "ならば",               // then
+    "真",                   // true
+    "〜になるまで",         // until
+    "〜の間",               // while
+
+    "//", "..", "...",
+    "==", ">=", "<=", "~=",
+    "<<", ">>", "::",
+
+    "<eof>",
+    "<数値>",
+    "<整数>",
+    "<識別子>",
+    "<文字列>"
 };
 
 
@@ -559,20 +585,22 @@ static int llex (LexState *ls, SemInfo *seminfo) {
         return TK_EOS;
       }
       default: {
-        if (lislalpha(ls->current)) {  /* identifier or reserved word? */
-          TString *ts;
-          do {
-            save_and_next(ls);
-          } while (lislalnum(ls->current));
-          /* find or create string */
-          ts = luaS_newlstr(ls->L, luaZ_buffer(ls->buff),
-                                   luaZ_bufflen(ls->buff));
-          if (isreserved(ts))   /* reserved word? */
-            return ts->extra - 1 + FIRST_RESERVED;
-          else {
-            seminfo->ts = anchorstr(ls, ts);
-            return TK_NAME;
-          }
+        if (lislalpha(ls->current) || ls->current >= 0x80) {
+            TString *ts;
+
+            do {
+                save_and_next(ls);
+            } while (lislalnum(ls->current) || ls->current >= 0x80);
+
+            ts = luaS_newlstr(ls->L, luaZ_buffer(ls->buff),
+                              luaZ_bufflen(ls->buff));
+
+            if (isreserved(ts))
+                return ts->extra - 1 + FIRST_RESERVED;
+            else {
+                seminfo->ts = anchorstr(ls, ts);
+                return TK_NAME;
+            }
         }
         else {  /* single-char tokens ('+', '*', '%', '{', '}', ...) */
           int c = ls->current;
